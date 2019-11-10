@@ -6,6 +6,7 @@ defmodule SF.Contact do
     :name,
     :email,
     :phone,
+    :title,
     :biography,
     :biography_image_url,
     executive: false
@@ -51,6 +52,7 @@ defmodule SF.Contact do
       Name: name,
       Email: email,
       Phone: phone,
+      Title: title,
       Biography__c: biography,
       Biography_image_URL__c: biography_image_url
     } = record
@@ -60,6 +62,7 @@ defmodule SF.Contact do
       name: name,
       email: email,
       phone: phone,
+      title: title,
       biography: biography,
       biography_image_url: biography_image_url
     }
