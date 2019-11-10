@@ -7,6 +7,7 @@ defmodule SF.Application do
 
   def start(_type, _args) do
     children = [
+      {SF.Server, name: SF.Server}
       # Starts a worker by calling: SF.Worker.start_link(arg)
       # {SF.Worker, arg}
     ]
