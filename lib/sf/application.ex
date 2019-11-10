@@ -7,7 +7,8 @@ defmodule SF.Application do
 
   def start(_type, _args) do
     children = [
-      {SF.Server, name: SF.Server}
+      {SF.Server, name: SF.Server},
+      {Plug.Cowboy, scheme: :http, plug: SF.Router, options: [port: 4001]}
       # Starts a worker by calling: SF.Worker.start_link(arg)
       # {SF.Worker, arg}
     ]

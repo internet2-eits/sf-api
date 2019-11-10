@@ -14,7 +14,9 @@ defmodule SF.Server do
   def handle_call({:fetch_internet2_staffs}, _from, contacts) do
     client = SF.get_client()
     internet2_staffs = SF.Contact.internet2_staffs(client)
-    {:reply, internet2_staffs, Map.put(contacts, :internet2_staffs, internet2_staffs)}
+
+    {:reply, %{internet2_staffs: internet2_staffs},
+     Map.put(contacts, :internet2_staffs, internet2_staffs)}
   end
 
   @impl true
