@@ -20,7 +20,7 @@ defmodule SF.Contact do
     %{done: true, records: records, totalSize: __} =
       Forcex.query(
         "select Id, Name, Email, Title, Phone, Biography__c, Biography_image_URL__c from Contact where status__c = \'Active\' and Contact.Id
-      in (select Contact__c from Contact_Affiliation__c where Role__c =
+      in (select Contact__c from Contact_Affiliation__c where Status__c = \'Current\' and Role__c =
       \'Staff\' and Program__c = \'Internet2 Administration\' and Service__c =
       \'Human Resources\' and Account__c = \'#{internet2_account_id(client)}\') ORDER BY LastName, FirstName",
         client
