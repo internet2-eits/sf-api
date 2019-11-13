@@ -21,4 +21,5 @@ erl_crash.dump
 
 # Ignore package tarball (built via "mix hex.build").
 sf-*.tar
-config/.env
+config/docker.env
+config/*.secret.exs
