@@ -23,3 +23,4 @@ erl_crash.dump
 sf-*.tar
 config/docker.env
 config/*.secret.exs
+.env
