@@ -12,13 +12,14 @@ defmodule SF do
 
   defp get_oauth_response do
     ExForce.OAuth.get_token(
-      System.get_env("SALESFORCE_ENDPOINT"),
+      Application.fetch_env!(:sf, :endpoint),
       grant_type: "password",
-      client_id: System.get_env("SALESFORCE_CLIENT_ID"),
-      client_secret: System.get_env("SALESFORCE_CLIENT_SECRET"),
-      username: System.get_env("SALESFORCE_USERNAME"),
+      client_id: Application.fetch_env!(:sf, :client_id),
+      client_secret: Application.fetch_env!(:sf, :client_secret),
+      username: Application.fetch_env!(:sf, :username),
       password:
-        System.get_env("SALESFORCE_PASSWORD") <> System.get_env("SALESFORCE_SECURITY_TOKEN")
+        Application.fetch_env!(:sf, :password) <>
+          Application.fetch_env!(:sf, :security_token)
     )
   end
 end

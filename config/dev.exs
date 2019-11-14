@@ -1,2 +1,2 @@
-use Mix.Config
-import_config "#{Mix.env()}.secret.exs"
+import Config
+import_config "dev.secret.exs"

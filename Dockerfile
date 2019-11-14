@@ -40,7 +40,7 @@ RUN apk update && \
     mix local.rebar --force && \
     mix local.hex --force
 
-RUN pwd && ls -l && mix do deps.get, deps.compile, compile
+RUN pwd && ls -l && mix do deps.get --only prod, deps.compile, compile
 
 # This step builds assets for the Phoenix app (if there is one)
 # If you aren't building a Phoenix app, pass `--build-arg SKIP_PHOENIX=true`
@@ -53,12 +53,9 @@ RUN if [ ! "$SKIP_PHOENIX" = "true" ]; then \
 fi
 
 RUN \
-  mkdir -p /opt/built && \
-  mix distillery.release --verbose && \
-  cp _build/${MIX_ENV}/rel/${APP_NAME}/releases/${APP_VSN}/${APP_NAME}.tar.gz /opt/built && \
-  cd /opt/built && \
-  tar -xzf ${APP_NAME}.tar.gz && \
-  rm ${APP_NAME}.tar.gz
+      mkdir -p /opt/built && \
+      MIX_ENV=prod mix release --path /opt/built && \
+      pwd && ls -l /opt/built
 
 # From this line onwards, we're in a new image, which will be the image used in production
 FROM alpine:${ALPINE_VERSION}
@@ -77,5 +74,5 @@ ENV REPLACE_OS_VARS=true \
 WORKDIR /opt/app
 
 COPY --from=builder /opt/built .
-
-CMD trap 'exit' INT; /opt/app/bin/${APP_NAME} foreground
+#CMD trap 'exit' INT; /opt/app/_build/prod/rel/sf/bin/sf start
+CMD bin/sf start
