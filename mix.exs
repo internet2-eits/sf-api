@@ -22,7 +22,7 @@ defmodule SF.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:forcex, path: "../forcex"},
+      {:ex_force, "~> 0.2"},
       {:poison, "~> 3.1"},
       {:plug_cowboy, "~> 2.0"}
       # {:dep_from_hexpm, "~> 0.3.0"},
