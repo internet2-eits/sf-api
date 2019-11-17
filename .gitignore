@@ -24,3 +24,4 @@ sf-*.tar
 config/docker.env
 config/*.secret.exs
 .env
+config/k8s/
