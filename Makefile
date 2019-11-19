@@ -29,3 +29,6 @@ shell:
 deploy-stag:
 	kubectl apply -f config/k8s/deployment.yml
 
+redeploy:
+	kubectl patch deployment sf-api -p "{\"spec\": {\"template\": {\"metadata\": { \"labels\": {  \"redeploy\": \"$(date +%s)\"}}}}}"
+
