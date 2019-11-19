@@ -5,9 +5,7 @@ defmodule SF.Router do
     origin: [
       "http://localhost:5000",
       "https://services-staging.ops.internet2.edu",
-      "https://webdev8.internet2.edu",
-      "https://www.internet2.edu",
-      "https://webtest.internet2.edu"
+      "https://webdev.ops.internet2.edu"
     ]
   )
 

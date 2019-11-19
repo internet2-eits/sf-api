@@ -25,3 +25,7 @@ shell:
 	docker run --env-file config/docker.env \
 	  --expose 4001 -p 4000:4001 \
 	  --rm -it $(APP_NAME):latest bash
+
+deploy-stag:
+	kubectl apply -f config/k8s/deployment.yml
+
