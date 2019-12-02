@@ -22,7 +22,7 @@ erl_crash.dump
 # Ignore package tarball (built via "mix hex.build").
 sf-*.tar
 config/docker.env
-config/*.secret.exs
+config/**/*secret*
 .env
 #config/k8s/
 tags.json
