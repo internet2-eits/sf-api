@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sf-api
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: services-staging.ops.internet2.edu.
+spec:
+  selector:
+    app: sf-api
+  type: LoadBalancer
+  ports:
+   -  protocol: TCP
+      port: 80
+      targetPort: 4001

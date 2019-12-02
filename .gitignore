@@ -24,5 +24,5 @@ sf-*.tar
 config/docker.env
 config/*.secret.exs
 .env
-config/k8s/
+#config/k8s/
 tags.json
