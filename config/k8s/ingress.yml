@@ -24,15 +24,11 @@ spec:
             backend:
               serviceName: ssl-redirect
               servicePort: use-annotation
-          - path: /sf/public/*
-            backend:
-              serviceName: sf-api-noauth
-              servicePort: 80
           - path: /sf/adm/*
             backend:
               serviceName: sf-api
               servicePort: 80
           - path: /sf/*
             backend:
-              serviceName: sf-api
+              serviceName: sf-api-noauth
               servicePort: 80

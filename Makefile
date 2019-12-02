@@ -11,8 +11,14 @@ help:
 build:
 	skaffold build --file-output=tags.json
 
+build-prod:
+	skaffold build -f skaffold_prod.yaml --file-output=tags.json
+
 deploy:
 	skaffold deploy --build-artifacts=tags.json
+
+deploy-prod:
+	skaffold deploy -f skaffold_prod.yaml --build-artifacts=tags.json
 
 ## Build the Docker image
 docker-build:
