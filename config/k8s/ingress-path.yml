@@ -1,0 +1,18 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: sf-api
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip 
+    alb.ingress.kubernetes.io/subnets: subnet-00b50ac21b3fc7943,subnet-0519d0a564f0b5483,subnet-08a5a70da85a563a5,subnet-08d6fe1c1fbb0a529,subnet-0c2c45e80b04dc82e,subnet-0d60b879975cd95f0
+    alb.ingress.kubernetes.io/tags: Environment=dev,Team=tsg
+spec:
+  rules:
+    - http:
+        paths:
+        - path: /
+          backend:
+            serviceName: sf-api
+            servicePort: 80
