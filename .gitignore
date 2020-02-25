@@ -25,4 +25,4 @@ config/docker.env
 config/**/*secret*
 .env
 #config/k8s/
-tags.json
+*tags.json
