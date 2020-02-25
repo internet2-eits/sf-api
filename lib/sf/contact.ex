@@ -9,7 +9,7 @@ defmodule SF.Contact do
     :title,
     :biography,
     :biography_image_url,
-    executive: false
+    roles: ["Staff"]
   ]
 
   def internet2_staffs_json(client) do
@@ -61,7 +61,7 @@ defmodule SF.Contact do
 
   defp set_executive(exec_ids, contact) do
     if Enum.member?(exec_ids, contact.id) do
-      %{contact | executive: true}
+      %{contact | roles: ["Executive" | contact.roles]}
     else
       contact
     end
